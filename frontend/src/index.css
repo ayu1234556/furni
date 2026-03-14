@@ -1,8 +1,7 @@
-<<<<<<< HEAD
 @import "tailwindcss";
-=======
-@import "tailwindcss";
-/* body {
-  margin: 0;
-} */
->>>>>>> 3c8150221877f588651f005641cba1814c92d189
+
+body{
+  margin:0;
+  padding:0;
+  font-family: sans-serif;
+}
