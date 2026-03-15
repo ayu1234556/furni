@@ -1,30 +1,37 @@
-import { useEffect, useState } from "react";
+function Products({ products }) {
 
-function Products() {
-
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-  fetch("http://localhost:5000/products")
-    .then(res => res.json())
-    .then(data => {
-      console.log("DATA:", data);   
-      setProducts(data);
-    })
-    .catch(err => console.error(err));
-}, []);
+  if (!products || products.length === 0) {
+    return <h2 style={{textAlign:"center"}}>No products found</h2>;
+  }
 
   return (
-    <div className="grid grid-cols-3 gap-6 p-6">
-      {products.map(product => (
-        <div key={product._id} className="border p-4 rounded shadow">
-          <img src={product.image} alt={product.name} className="h-40 w-full object-cover" />
-          <h2 className="text-lg font-bold mt-2">{product.name}</h2>
-          <p>₹{product.price}</p>
-          <p className="text-sm text-gray-500">{product.category}</p>
+
+    <div className="grid grid-cols-4 gap-6 p-6">
+
+      {products.map((item) => (
+
+        <div key={item._id} className="border p-4 rounded shadow">
+
+          <img
+            src={item.image}
+            alt={item.name}
+            className="h-40 w-full object-cover"
+          />
+
+          <h2 className="font-bold text-lg mt-2">
+            {item.name}
+          </h2>
+
+          <p>₹ {item.price}</p>
+
+          <p>{item.category}</p>
+
         </div>
+
       ))}
+
     </div>
+
   );
 }
 

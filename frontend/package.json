@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
     "preview": "vite preview",
-    "start": "node server.js"
+    "lint": "eslint .",
+    "start": "vite",
+    "test": "react-scripts test"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.2",

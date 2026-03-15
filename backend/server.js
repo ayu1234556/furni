@@ -19,14 +19,39 @@ app.get("/", (req, res) => {
   res.send("🚀 Backend is running");
 });
 
-// Get products
+// Get categories
+app.get("/categories", async (req, res) => {
+  try {
+    const db = getDB();
+    const categories = await db.collection("categories").find().toArray();
+    res.json(categories);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Get products with optional search & category filter
 app.get("/products", async (req, res) => {
   try {
     const db = getDB();
-    const products = await db.collection("Products").find().toArray();
+    const { search, category } = req.query;
+    let query = {};
+
+    if (search) {
+      query.$or = [
+        { name: { $regex: search.trim(), $options: "i" } },
+        { category: { $regex: search.trim(), $options: "i" } }
+      ];
+    }
+
+    if (category) {
+      query.category = { $regex: category.trim(), $options: "i" };
+    }
+
+    const products = await db.collection("Products").find(query).toArray();
     res.json(products);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
