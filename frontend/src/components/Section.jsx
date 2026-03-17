@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
-import sofa from "../assets/sofa.svg"
-import table from "../assets/table.svg"
+import sofa from "../assets/sofa.png"
+import table from "../assets/desk.png"
+import doublebed from "../assets/double-bed.png"
+import almirah from "../assets/storage-almirah.png"
 
 const Section = () => {
     let [product ,setproduct]=useState([]);
@@ -19,35 +21,42 @@ function category(cat){
 
   return (
     <div>
-        <div className="border-2 border-black border-solid  h-100 ml-2 mr-2">
-            <div className="border-2 border-black border-solid h-70 m-4 ">
+        <div className="shadow-2xl  ml-2 mr-2 mb-2">
+            <div className="  m-4 ">
                 <div className="flex justify-center">
-                    <span className="text-2xl text-amber-800  underline">Category</span></div>
-                    <div className="border-2 border-solid border-black h-40 m-2 flex justify-center  ">
-                        <div className="border-2 border-solid border-black w-40 h-30 m-2 hover:bg-green-300" onClick={()=>category("sofa")}><img src={sofa} className='w-20 ml-8 mt-4'></img></div>
-                        <div className="border-2 border-solid border-black w-40 h-30 m-2 hover:bg-green-300"onClick={()=>category("table")}><img src={table} className='w-20 ml-8 mt-4'></img></div>
-                        <div className="border-2 border-solid border-black w-40 h-30 m-2 hover:bg-green-300"onClick={()=>category("bed")}></div>
-                        <div className="border-2 border-solid border-black w-40 h-30 m-2 hover:bg-green-300"onClick={()=>category("almirah")}></div>
+                    <span className="text-mist-600 text-3xl  ">Category</span></div>
+                    <div className="  m-4 flex justify-center  ">
+                        <div className=" rounded-2xl  w-60 h-40 m-6 shadow-2xl
+                         hover:bg-green-300 hover: transition delay-100 ease-in-out " onClick={()=>category("sofa")}><img src={sofa} className='w-30 ml-13 mt-4'></img></div>
+                        <div className="rounded-2xl shadow-2xl w-60 h-40 m-6 hover:bg-green-300 
+                         hover: transition delay-100 ease-in-out"onClick={()=>category("table")}><img src={table} className='w-30 ml-13 mt-2'></img></div>
+                        <div className="rounded-2xl shadow-2xl w-60 h-40 m-6 hover:bg-green-300 
+                         hover: transition delay-100 ease-in-out"onClick={()=>category("bed")}><img src={doublebed} className='w-25 ml-15 mt-6'/></div>
+                        <div className="rounded-2xl shadow-2xl w-60 h-40 m-6
+                         hover:bg-green-300  hover: transition delay-100 ease-in-out"onClick={()=>category("almirah")}><img src={almirah} className='w-27 ml-15 mt-6'/></div>
                     </div>
-
-            </div>
-
-        </div>
-        <div className="flex flex-wrap m-4">
+                    <div className="flex flex-wrap m-4">
 
         {product.map((item) => (
           <div
             key={item.id}
             className="border w-60 p-4 m-2"
           >
+            <p>{<img src={item.image} className='w-60 h-30'/>}</p>
             <h2 className="text-xl">{item.name}</h2>
             <p>Price: ₹{item.price}</p>
             <p>Category: {item.category}</p>
-            {/* <p>image:{item.image}</p> */}
+            
           </div>
         ))}
 
       </div>
+
+
+            </div>
+             
+        </div>
+       
       
     </div>
   )
