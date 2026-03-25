@@ -1,9 +1,14 @@
 import { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { addToCart } from "./store/cartSlice";
+import { addToWishlist } from "./store/wishlistSlice";
 
 const ProductSearch = ({ categories }) => {
   const [products, setProducts] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+
+  const dispatch = useDispatch(); 
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -27,7 +32,7 @@ const ProductSearch = ({ categories }) => {
           placeholder="Search products..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="border p-2 rounded w-1/2"
+          className="border p-4 rounded w-1/5"
         />
 
         <select
@@ -48,10 +53,32 @@ const ProductSearch = ({ categories }) => {
         {products.length ? (
           products.map((prod) => (
             <div key={prod._id} className="border p-4 rounded shadow">
-              <img src={prod.image} alt={prod.name} className="h-40 w-full object-cover" />
+              <img
+                src={prod.image}
+                alt={prod.name}
+                className="h-40 w-full object-cover"
+              />
+
               <h3 className="mt-2 font-bold">{prod.name}</h3>
               <p>₹{prod.price}</p>
               <p className="text-gray-500">{prod.category}</p>
+
+              
+              <div className="flex gap-2 mt-3">
+                <button
+                  onClick={() => dispatch(addToWishlist(prod))}
+                  className="bg-pink-500 text-white px-3 py-1 rounded"
+                >
+                  ❤️ Wishlist
+                </button>
+
+                <button
+                  onClick={() => dispatch(addToCart(prod))}
+                  className="bg-green-500 text-white px-3 py-1 rounded"
+                >
+                  🛒 Add to Cart
+                </button>
+              </div>
             </div>
           ))
         ) : (

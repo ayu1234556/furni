@@ -4,11 +4,19 @@ import BannerSection from "./components/BannerSection";
 import Section from "./components/Section";
 import Products from "./components/Products";
 import Footer from "./components/Footer";
+import WishlistPage from "./components/WishlistPage";
+import CartPage from "./components/CartPage";
+import CartDrawer from "./components/CartDrawer";
+
+import { Routes, Route } from "react-router-dom";
 
 function App() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
+
+  
+  const [cartOpen, setCartOpen] = useState(false);
 
   // categories load
   useEffect(() => {
@@ -28,7 +36,7 @@ function App() {
       const data = await res.json();
 
       setProducts(data);
-      setIsSearching(true); // 🔥 search mode ON
+      setIsSearching(true);
     } catch (err) {
       console.error(err);
     }
@@ -37,20 +45,43 @@ function App() {
   return (
     <div>
 
-      {/* Navbar always visible */}
-      <Navbar onSearch={handleSearch} categories={categories} />
+      
+      <Navbar
+        onSearch={handleSearch}
+        categories={categories}
+        onCartClick={() => setCartOpen(true)} 
+      />
 
-      {/* Normal Home Page */}
-      {!isSearching && (
-        <>
-          <BannerSection />
-          <Section />
-          <Footer />
-        </>
-      )}
+      {/* ROUTES */}
+      <Routes>
 
-      {/* Search Result */}
-      {isSearching && <Products products={products} />}
+        <Route
+          path="/"
+          element={
+            !isSearching ? (
+              <>
+                <BannerSection />
+                <Section />
+                <Footer />
+              </>
+            ) : (
+              <Products products={products} />
+            )
+          }
+        />
+
+        <Route path="/wishlist" element={<WishlistPage />} />
+
+        
+        <Route path="/cart" element={<CartPage />} />
+
+      </Routes>
+
+      
+      <CartDrawer
+        isOpen={cartOpen}
+        onClose={() => setCartOpen(false)}
+      />
 
     </div>
   );

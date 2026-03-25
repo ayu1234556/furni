@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
-const Product = require("../models/Product"); // Make sure Product model exists
+const Product = require("../models/Product"); 
 
-// Search and filter products
+// Search and filter 
 router.get("/", async (req, res) => {
   try {
     const { search, category } = req.query;

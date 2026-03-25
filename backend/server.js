@@ -11,15 +11,15 @@ const port = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Connect to MongoDB
+//  DB connect
 await connectDB();
 
-// Test route
+//  Test
 app.get("/", (req, res) => {
   res.send("🚀 Backend is running");
 });
 
-// Get categories
+//  Categories
 app.get("/categories", async (req, res) => {
   try {
     const db = getDB();
@@ -30,11 +30,12 @@ app.get("/categories", async (req, res) => {
   }
 });
 
-// Get products with optional search & category filter
+//  PRODUCTS 
 app.get("/products", async (req, res) => {
   try {
     const db = getDB();
     const { search, category } = req.query;
+
     let query = {};
 
     if (search) {
@@ -49,12 +50,43 @@ app.get("/products", async (req, res) => {
     }
 
     const products = await db.collection("Products").find(query).toArray();
-    res.json(products);
+
+    
+    const updatedProducts = products.map((item) => {
+      let imageUrl = "";
+
+      // if 
+      if (item.image && item.image.startsWith("http")) {
+        imageUrl = item.image;
+      }
+      
+      else if (item.image) {
+        imageUrl = `http://localhost:${port}/${item.image}`;
+      }
+      
+      else if (item.images && item.images.length > 0) {
+        imageUrl = `http://localhost:${port}${item.images[0]}`;
+      }
+      //  fallback
+      else {
+        imageUrl = "https://via.placeholder.com/300";
+      }
+
+      return {
+        ...item,
+        image: imageUrl,
+      };
+    });
+
+    res.json(updatedProducts);
+
   } catch (err) {
+    console.error("❌ Error:", err);
     res.status(500).json({ error: err.message });
   }
 });
 
+// server
 app.listen(port, () => {
-  console.log(`🚀 Server running at http://localhost:${port}`);
+  console.log(`🔥 Server running at http://localhost:${port}`);
 });
