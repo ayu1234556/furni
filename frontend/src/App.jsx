@@ -7,6 +7,8 @@ import Footer from "./components/Footer";
 import WishlistPage from "./components/WishlistPage";
 import CartPage from "./components/CartPage";
 import CartDrawer from "./components/CartDrawer";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
 
 import { Routes, Route } from "react-router-dom";
 
@@ -69,7 +71,8 @@ function App() {
             )
           }
         />
-
+ <Route path="/login" element={<Login />} />
+ <Route path="/signup" element={<Signup />} /> 
         <Route path="/wishlist" element={<WishlistPage />} />
 
         

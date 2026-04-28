@@ -4,6 +4,7 @@ import {
   increaseQty,
   decreaseQty,
 } from "../store/cartSlice";
+import { FaTrash } from "react-icons/fa";
 
 const CartDrawer = ({ isOpen, onClose }) => {
   const items = useSelector((state) => state.cart.items);
@@ -79,13 +80,12 @@ const CartDrawer = ({ isOpen, onClose }) => {
 
                   {/* REMOVE */}
                   <button
-                    onClick={() =>
-                      dispatch(removeFromCart(item._id))
-                    }
-                    className="text-red-500 text-sm mt-1"
-                  >
-                    Remove
-                  </button>
+  onClick={() => dispatch(removeFromCart(item._id))}
+  className="flex items-center gap-1 mt-2 px-3 py-1 text-xs bg-red-100 text-red-600 rounded-full hover:bg-red-500 hover:text-white transition"
+>
+  <FaTrash />
+  Remove
+</button>
                 </div>
               </div>
             ))

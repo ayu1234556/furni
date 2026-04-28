@@ -54,11 +54,11 @@ const CartPage = () => {
 
                 {/*  Remove */}
                 <button
-                  onClick={() => dispatch(removeFromCart(item._id))}
-                  className="mt-3 bg-red-500 text-white px-3 py-1 rounded"
-                >
-                  Remove
-                </button>
+  onClick={() => dispatch(removeFromCart(item._id))}
+  className="mt-3 px-4 py-1 text-sm bg-red-100 text-red-600 rounded-full hover:bg-red-500 hover:text-white hover:scale-105 transition duration-300"
+>
+  Remove
+</button>
 
               </div>
             ))}
